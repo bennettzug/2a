@@ -78,6 +78,7 @@ def sa(data, k=4000, m_rate=0.5, loud=False):
   return best
 
 if __name__ == "__main__":
-  seed, file = sys.argv[1:]
+  seed, file, m_rate = sys.argv[1:]
+  m_rate=float(m_rate)
   random.seed(int(seed))
-  sa(Data(csv(file)), loud=True)
+  sa(Data(csv(file)), m_rate=m_rate, loud=True)
