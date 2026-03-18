@@ -22,13 +22,11 @@ print("-" * 40)
 for n_pos, n_neg in RATIOS:
   cf = Confuse()
   for _ in range(n_pos):
-    # TODO: predict "pos" with prob TP_RATE, else "neg"
-    got = "???"
+    got = "pos" if random.random() < TP_RATE else "neg"
     confuse(cf, "pos", got)
   for _ in range(n_neg):
-    # TODO: predict "pos" with prob FP_RATE, else "neg"
-    got = "???"
+    got = "pos" if random.random() < FP_RATE else "neg"
     confuse(cf, "neg", got)
   summary = confused(cf, summary=True)
-  # TODO: print ratio, summary.acc, summary.pd,
-  #       summary.pf, summary.prec
+  print(f"{f'{n_pos}/{n_neg}':>10} {summary.acc:>5} {summary.pd:>5}"
+        f" {summary.pf:>5} {summary.prec:>5}")
